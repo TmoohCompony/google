@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تنبيه أمني - حماية الحساب</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-yellow: #FFC107;
+            --secondary-yellow: #FFF3CD;
+            --white: #FFFFFF;
+            --blue: #0D6EFD;
+            --red: #DC3545;
+            --light-blue: #E7F1FF;
+            --dark-blue: #052C65;
+            --gray: #6C757D;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--white) 0%, var(--light-blue) 100%);
+            color: var(--dark-blue);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--white);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            border-top: 8px solid var(--blue);
+        }
+        
+        .header {
+            background-color: var(--primary-yellow);
+            padding: 25px 30px;
+            text-align: center;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .header h1 {
+            color: var(--dark-blue);
+            font-size: 28px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .header h1 i {
+            color: var(--red);
+        }
+        
+        .content {
+            padding: 35px 40px;
+        }
+        
+        .warning-box {
+            background-color: var(--secondary-yellow);
+            border-right: 5px solid var(--primary-yellow);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+        
+        .warning-box i {
+            color: var(--red);
+            font-size: 24px;
+            margin-top: 2px;
+        }
+        
+        .warning-box p {
+            color: var(--dark-blue);
+            font-size: 18px;
+            font-weight: 500;
+        }
+        
+        .message {
+            background-color: var(--light-blue);
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-right: 5px solid var(--blue);
+        }
+        
+        .message p {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: var(--dark-blue);
+        }
+        
+        .message p:last-child {
+            margin-bottom: 0;
+        }
+        
+        .highlight {
+            color: var(--red);
+            font-weight: 700;
+        }
+        
+        .verify-section {
+            text-align: center;
+            padding: 20px;
+            background-color: rgba(13, 110, 253, 0.05);
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+        
+        .verify-section h3 {
+            color: var(--blue);
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+        
+        .verify-btn {
+            display: inline-block;
+            background: linear-gradient(to right, var(--blue), var(--dark-blue));
+            color: var(--white);
+            padding: 16px 45px;
+            font-size: 20px;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(13, 110, 253, 0.3);
+            border: none;
+            cursor: pointer;
+        }
+        
+        .verify-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(13, 110, 253, 0.4);
+            background: linear-gradient(to right, var(--dark-blue), var(--blue));
+        }
+        
+        .verify-btn i {
+            margin-left: 10px;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            color: var(--gray);
+            font-size: 15px;
+        }
+        
+        .security-tips {
+            margin-top: 30px;
+            background-color: var(--white);
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px dashed var(--primary-yellow);
+        }
+        
+        .security-tips h3 {
+            color: var(--blue);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .security-tips ul {
+            list-style-type: none;
+            padding-right: 20px;
+        }
+        
+        .security-tips li {
+            margin-bottom: 12px;
+            padding-right: 10px;
+            position: relative;
+        }
+        
+        .security-tips li:before {
+            content: "•";
+            color: var(--red);
+            font-weight: bold;
+            font-size: 20px;
+            position: absolute;
+            right: -15px;
+        }
+        
+        .link-warning {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: var(--gray);
+            padding: 10px;
+            background-color: rgba(220, 53, 69, 0.05);
+            border-radius: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                border-radius: 10px;
+            }
+            
+            .header, .content {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 24px;
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .message p, .warning-box p {
+                font-size: 16px;
+            }
+            
+            .verify-btn {
+                padding: 14px 30px;
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>
+                <i class="fas fa-shield-alt"></i>
+                تنبيه أمني عاجل
+            </h1>
+            <p>نظام حماية حسابات المستخدمين</p>
+        </div>
+        
+        <div class="content">
+            <div class="warning-box">
+                <i class="fas fa-exclamation-triangle"></i>
+                <p>تنبيه: لقد اكتشفنا نشاطًا غير عادي يتعلق بحسابك</p>
+            </div>
+            
+            <div class="message">
+                <p>عزيزي المستخدم،</p>
+                <p>يبدو أنه قد تم تسريب كلمة المرور الخاصة بك على مواقع التواصل الإجتماعي. نحن داعمين جدًا لحماية المستخدمين من أي تسريب أو عمليات إحتيال موقّعة، ونرجو منك في حال الإشتباه بأي عملية اختراق على حسابك في منصتنا التواصل المباشر معنا.</p>
+                <p>لحماية حسابك، ننصحك بالتحقق الفوري من حالة أمان حسابك وتغيير كلمة المرور الخاصة بك.</p>
+            </div>
+            
+            <div class="verify-section">
+                <h3><i class="fas fa-user-shield"></i> تحقق من أمان حسابك الآن</h3>
+                <button id="verifyButton" class="verify-btn">
+                    <i class="fas fa-check-circle"></i> تحقق الآن
+                </button>
+                <div class="link-warning">
+                    <i class="fas fa-exclamation-circle"></i>
+                    سيتم توجيهك إلى صفحة التحقق الأمني الرسمية
+                </div>
+            </div>
+            
+            <div class="security-tips">
+                <h3><i class="fas fa-lightbulb"></i> نصائح أمنية لحماية حسابك</h3>
+                <ul>
+                    <li>استخدم كلمة مرور قوية تحتوي على أحرف كبيرة وصغيرة وأرقام ورموز</li>
+                    <li>لا تستخدم نفس كلمة المرور في أكثر من موقع أو خدمة</li>
+                    <li>تفعيل المصادقة الثنائية (2FA) إن كانت متاحة</li>
+                    <li>تجنب النقر على روابط مشبوهة في الرسائل الإلكترونية</li>
+                    <li>تحديث كلمة المرور بشكل دوري كل 3-6 أشهر</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>جميع الحقوق محفوظة &copy; 2023 - نظام حماية المستخدمين</p>
+            <p>هذا التنبيه أرسل تلقائيًا بناءً على نشاط غير عادي مرتبط بحسابك</p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('verifyButton').addEventListener('click', function() {
+            // إضافة تأثير عند النقر على الزر
+            this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري التوجيه...';
+            this.disabled = true;
+            
+            // عرض تأكيد قبل التوجيه للرابط
+            const userConfirmed = confirm("سيتم توجيهك إلى صفحة خارجية للتحقق من أمان حسابك. هل تريد المتابعة؟");
+            
+            if (userConfirmed) {
+                // إضافة مؤقت لمحاكاة عملية التحميل
+                setTimeout(() => {
+                    window.location.href = "https://circuitoesportivosp.com.br/M242czFsOTg3Sg==";
+                }, 1500);
+            } else {
+                // إعادة الزر إلى حالته الأصلية إذا لم يوافق المستخدم
+                this.innerHTML = '<i class="fas fa-check-circle"></i> تحقق الآن';
+                this.disabled = false;
+            }
+        });
+        
+        // إضافة تأثيرات بصرية عند التمرير
+        window.addEventListener('scroll', function() {
+            const container = document.querySelector('.container');
+            const scrollPosition = window.scrollY;
+            
+            if (scrollPosition > 50) {
+                container.style.transform = 'translateY(-5px)';
+                container.style.boxShadow = '0 15px 35px rgba(0, 0, 0, 0.15)';
+            } else {
+                container.style.transform = 'translateY(0)';
+                container.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.1)';
+            }
+        });
+        
+        // تحذير عند مغادرة الصفحة
+        window.addEventListener('beforeunload', function(e) {
+            // هذا التحذير يظهر فقط إذا كان المستخدم حاول الانتقال إلى الرابط
+            if (document.getElementById('verifyButton').disabled) {
+                return null;
+            }
+        });
+        
+        // إضافة تأثيرات للأقسام عند التمرير
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // مراقبة العناصر لإضافة تأثيرات الظهور
+        document.querySelectorAll('.warning-box, .message, .verify-section, .security-tips').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
